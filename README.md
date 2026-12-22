@@ -25,6 +25,7 @@ css/estilos.css     Estilos (colores y tipografías de marca arriba de todo)
 js/sitio.js         Videos, manifiesto, escenas, visor y formulario
 img/marca/          Logos y favicon (copiados de brand/)
 img/presa*.svg      La presa naranja de las viñetas y los pasos
+video/              Sitio nuevo de video, en /video (ver "Sitio de video")
 scripts/servidor.mjs  Servidor local mínimo
 vercel.json         Encabezados de seguridad y caché para Vercel
 
@@ -92,6 +93,24 @@ Para reemplazarlos:
 3. Cuando ya no quede ninguno de muestra, sacá la clase `con-muestras` del `<html>`:
    se ocultan las etiquetas "Video de muestra" y el crédito a Mixkit del pie.
 4. Si los videos quedan en otro dominio, agregalo a `media-src` e `img-src` en `vercel.json`.
+
+## Sitio de video
+
+En `/video` hay un sitio aparte que es una película de 12 escenas, una por beneficio. Bajar la avanza,
+quedarse quieto la pausa y subir la retrocede. El sitio de la portada no cambia.
+
+```
+video/index.html    Las 12 escenas (foto, texto y descripción) y el cierre
+video/video.css     Estilos. --largo es cuánto scroll dura cada escena: más largo, video más lento
+video/video.js      Une el scroll con el tiempo del video y baja los clips de a poco
+video/media-v1/     NN-h = horizontal, NN-v = recorte para celular; .webp = primer cuadro; completo.mp4 = con sonido
+video/fuentes/      DM Serif Display y DM Sans, recortadas al español
+```
+
+- Los clips tienen un cuadro clave cada 5 cuadros. Con un MP4 común el video salta al retroceder.
+- `media-v1` se guarda un año en la caché. Si cambia un clip, hay que crear `media-v2` y actualizar las direcciones.
+- Con movimiento reducido, ahorro de datos o sin JavaScript se ven las 12 fotos con su texto.
+- Las personas y el lugar son imágenes generadas con Google Flow. No es el muro real.
 
 ## El formulario todavía no guarda datos
 
