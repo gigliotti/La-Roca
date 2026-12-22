@@ -20,12 +20,13 @@ Después abrí http://localhost:4321. No hace falta instalar nada.
 ## Estructura
 
 ```
-index.html          Toda la página
-css/estilos.css     Estilos (colores y tipografías de marca arriba de todo)
-js/sitio.js         Videos, manifiesto, escenas, visor y formulario
+index.html          Portada: la película que avanza con el scroll y la sección de Bruno
+video/              Estilos, código, clips y fuentes de la portada (ver "Portada de video")
+anterior.html       Portada anterior, guardada en /anterior (no la muestran los buscadores)
+css/estilos.css     Estilos de la portada anterior
+js/sitio.js         Videos, manifiesto, escenas, visor y formulario de la portada anterior
 img/marca/          Logos y favicon (copiados de brand/)
 img/presa*.svg      La presa naranja de las viñetas y los pasos
-video/              Sitio nuevo de video, en /video (ver "Sitio de video")
 scripts/servidor.mjs  Servidor local mínimo
 vercel.json         Encabezados de seguridad y caché para Vercel
 
@@ -38,7 +39,7 @@ js/vendor/          supabase-js 2.119.0 (copiado tal cual, licencia MIT)
 supabase/           Base de datos: migración, plantilla del mail y pruebas de las reglas
 ```
 
-## La idea de diseño
+## La idea de diseño de la portada anterior
 
 El sitio usa la marca **"Canto rodado"**: un arco con el sol saliendo del mar y una roca en la orilla, y el nombre en letras de canto rodado.
 La guía completa y los archivos originales están en la carpeta `brand/` de la rama `marca`.
@@ -63,11 +64,11 @@ acordeón con `details`, validación con `:user-invalid`, tema claro y oscuro co
 Si la persona pidió menos movimiento en su sistema, no hay animaciones de scroll y los videos
 arrancan pausados. El botón "Pausar videos" de la cabecera frena todos los videos de fondo.
 
-## Videos: todos son de muestra
+## Videos de la portada anterior: todos son de muestra
 
 Por ahora no hay videos propios. Todos los videos son de [Mixkit](https://mixkit.co/)
 (licencia gratuita, permite uso comercial) y se cargan directo desde su servidor: no están en el repo.
-Cada uno tiene la etiqueta "Video de muestra" en pantalla y un comentario en `index.html`.
+Cada uno tiene la etiqueta "Video de muestra" en pantalla y un comentario en `anterior.html`.
 
 | Lugar | Video de muestra | Qué filmar para reemplazarlo |
 | --- | --- | --- |
@@ -88,28 +89,31 @@ Recomendaciones para los videos propios:
 Para reemplazarlos:
 
 1. Copiá los archivos a una carpeta `videos/` del proyecto.
-2. En `index.html`, cambiá cada `src` y `poster` de Mixkit por la ruta nueva (por ejemplo `videos/portada-720.mp4`).
+2. En `anterior.html`, cambiá cada `src` y `poster` de Mixkit por la ruta nueva (por ejemplo `videos/portada-720.mp4`).
    Las escenas abren el visor con la URL que arma `js/sitio.js` a partir de `data-video`: cambiá la función `fuente()`.
 3. Cuando ya no quede ninguno de muestra, sacá la clase `con-muestras` del `<html>`:
    se ocultan las etiquetas "Video de muestra" y el crédito a Mixkit del pie.
 4. Si los videos quedan en otro dominio, agregalo a `media-src` e `img-src` en `vercel.json`.
 
-## Sitio de video
+## Portada de video
 
-En `/video` hay un sitio aparte que es una película de 12 escenas, una por beneficio. Bajar la avanza,
-quedarse quieto la pausa y subir la retrocede. El sitio de la portada no cambia.
+La portada es una película de 12 escenas, una por beneficio. Bajar la avanza, quedarse quieto la pausa
+y subir la retrocede. Al terminar sube la sección de Bruno. En el video no se nombra a Bruno, el lugar
+ni el contacto.
 
 ```
-video/index.html    Las 12 escenas (foto, texto y descripción) y el cierre
+index.html          Las 12 escenas (foto, texto y descripción) y la sección de Bruno
 video/video.css     Estilos. --largo es cuánto scroll dura cada escena: más largo, video más lento
 video/video.js      Une el scroll con el tiempo del video y baja los clips de a poco
 video/media-v1/     NN-h = horizontal, NN-v = recorte para celular; .webp = primer cuadro; completo.mp4 = con sonido
 video/fuentes/      DM Serif Display y DM Sans, recortadas al español
+video/compartir-v1.jpg  Imagen que se ve al compartir el enlace
 ```
 
 - Los clips tienen un cuadro clave cada 5 cuadros. Con un MP4 común el video salta al retroceder.
 - `media-v1` se guarda un año en la caché. Si cambia un clip, hay que crear `media-v2` y actualizar las direcciones.
 - Con movimiento reducido, ahorro de datos o sin JavaScript se ven las 12 fotos con su texto.
+- Al conectar murolaroca.com.ar hay que cambiar las direcciones de `canonical` y `og:` en `index.html`.
 - Las personas y el lugar son imágenes generadas con Google Flow. No es el muro real.
 
 ## El formulario todavía no guarda datos
@@ -127,8 +131,7 @@ en `data-endpoint` y en `action` del `<form>`, y agregá ese dominio a `connect-
 - Horarios y precios (hoy dice que se anuncian pronto).
 - Instagram de La Roca (hoy dice "muy pronto").
 - Video y foto de Bruno.
-- Imagen para compartir en redes (`og:image`).
-- Conectar el formulario.
+- Conectar el formulario. Mientras no guarde datos, la portada no enlaza a la inscripción.
 - Terminar de configurar Supabase para los perfiles (ver «Supabase»): SMTP propio, plantilla del mail con el código
   y hacer entrenador a Bruno.
 
@@ -168,8 +171,8 @@ las tablas `perfiles` y `hitos`, el bucket privado `videos` (hasta 50 MB por arc
 `js/app/config.js` ya tiene la dirección y la clave publicable (`sb_publishable_…`). Las dos son públicas:
 lo que protege los datos son las reglas de la base.
 
-Ya está hecho: en *Authentication → URL Configuration*, la dirección del sitio es `http://localhost:4321`
-y `http://localhost:4321/**` está en *Redirect URLs*. Cuando el sitio esté en Vercel o en `https://murolaroca.com.ar`,
+Ya está hecho: en *Authentication → URL Configuration*, la dirección del sitio es `https://murolaroca.vercel.app`
+y en *Redirect URLs* están `https://murolaroca.vercel.app/**` y `http://localhost:4321/**`. Cuando el sitio esté en `https://murolaroca.com.ar`,
 hay que cambiar la dirección del sitio y sumar esas direcciones (con `/**`) a *Redirect URLs*.
 
 Falta, en el panel de Supabase del proyecto:
@@ -230,4 +233,4 @@ psql -d prueba_la_roca -f supabase/pruebas/reglas-de-acceso.sql
 
 No necesita configuración de compilación: es un sitio estático y Vercel sirve la carpeta tal cual.
 `vercel.json` agrega encabezados de seguridad (incluida una política de contenido que solo permite
-fuentes de Google Fonts, videos de Mixkit y la conexión con el proyecto de Supabase) y caché corta para CSS, JS e imágenes.
+fuentes propias y de Google Fonts, videos propios y de Mixkit y la conexión con el proyecto de Supabase) y caché corta para CSS, JS e imágenes.

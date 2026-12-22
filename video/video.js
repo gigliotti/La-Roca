@@ -1,4 +1,4 @@
-// La Roca · sitio de video. El scroll es la barra de tiempo de la película:
+// La Roca · portada de video. El scroll es la barra de tiempo de la película:
 // bajar la avanza, quedarse quieto la pausa y subir la retrocede.
 (() => {
   const FPS = 24;
@@ -202,6 +202,12 @@
   else addEventListener('load', empezarABajar, { once: true });
 
   elegir();
+
+  // Cuando la sección de Bruno tapa la película, lo que quedó debajo no recibe el foco
+  new IntersectionObserver(([pelicula]) => {
+    document.getElementById('cabecera').inert = !pelicula.isIntersecting;
+    capitulos.inert = !pelicula.isIntersecting;
+  }, { rootMargin: '-1px 0px -98% 0px' }).observe(document.getElementById('pelicula'));
 
   // ---------- Video completo, con sonido ----------
 
