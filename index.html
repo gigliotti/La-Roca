@@ -5,14 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#102a40">
-  <title>La Roca · Qué te pasa cuando escalás</title>
-  <meta name="description" content="Escalar te despeja la cabeza, te pone fuerte y te hace encontrar tu gente. Bajá y miralo: el video avanza con vos.">
+  <title>La Roca · Muro de escalada en Mar del Plata</title>
+  <meta name="description" content="La Roca es un muro de escalada que abre pronto en Mar del Plata. Escalar te despeja la cabeza, te pone fuerte y te hace encontrar tu gente. Te guía Bruno Castro.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
   <meta property="og:site_name" content="La Roca">
   <meta property="og:title" content="La Roca · Qué te pasa cuando escalás">
   <meta property="og:description" content="Escalar te despeja la cabeza, te pone fuerte y te hace encontrar tu gente.">
-  <!-- Al conectar el dominio propio, cambiar estas direcciones -->
+  <!-- El día que se conecte el dominio propio: node scripts/dominio.mjs https://murolaroca.com.ar -->
   <link rel="canonical" href="https://murolaroca.vercel.app/">
   <meta property="og:url" content="https://murolaroca.vercel.app/">
   <meta property="og:image" content="https://murolaroca.vercel.app/video/compartir-v1.jpg">
@@ -20,6 +21,61 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Una chica pelirroja se ríe al llegar arriba del muro. Dice: Y un día llegás arriba.">
   <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Los mismos datos que se leen en la página, en el formato de schema.org. Si cambia el texto, cambiar también acá -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://murolaroca.vercel.app/#sitio",
+        "url": "https://murolaroca.vercel.app/",
+        "name": "La Roca",
+        "alternateName": ["Muro La Roca", "La Roca Mar del Plata"],
+        "inLanguage": "es-AR",
+        "publisher": { "@id": "https://murolaroca.vercel.app/#muro" }
+      },
+      {
+        "@type": "SportsActivityLocation",
+        "@id": "https://murolaroca.vercel.app/#muro",
+        "name": "La Roca",
+        "alternateName": "Muro La Roca",
+        "description": "Muro de escalada en Mar del Plata para adultos, con o sin experiencia. Abre pronto: la fecha, los horarios y los precios todavía no están anunciados.",
+        "url": "https://murolaroca.vercel.app/",
+        "logo": "https://murolaroca.vercel.app/img/marca/la-roca-horizontal.svg",
+        "image": "https://murolaroca.vercel.app/video/compartir-v1.jpg",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Mar del Plata",
+          "addressRegion": "Buenos Aires",
+          "addressCountry": "AR"
+        },
+        "founder": { "@id": "https://murolaroca.vercel.app/#bruno-castro" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://murolaroca.vercel.app/#bruno-castro",
+        "name": "Bruno Castro",
+        "jobTitle": "Guía profesional e instructor de escalada deportiva",
+        "description": "Socio fundador de La Roca. Guía profesional recibido en la EPGAMT, instructor de escalada deportiva y atleta del team Makalu. Enseña a escalar desde 2018 en las sierras de Tandilia, entre Mar del Plata y Balcarce.",
+        "url": "https://brunocastroescalada.com.ar/",
+        "sameAs": ["https://www.instagram.com/brunocastro.escalada"]
+      },
+      {
+        "@type": "VideoObject",
+        "name": "Qué te pasa cuando escalás",
+        "description": "Un minuto sobre lo que te da la escalada: se apaga el ruido, pensás en una sola cosa, te animás, te amigás con el error, volvés a jugar, te ponés fuerte, te movés mejor, encontrás tu gente y te vas con otro aire.",
+        "thumbnailUrl": "https://murolaroca.vercel.app/video/compartir-v1.jpg",
+        "contentUrl": "https://murolaroca.vercel.app/video/media-v1/completo.mp4",
+        "uploadDate": "2026-12-21T22:37:31-03:00",
+        "duration": "PT1M",
+        "inLanguage": "es-AR",
+        "publisher": { "@id": "https://murolaroca.vercel.app/#muro" }
+      }
+    ]
+  }
+  </script>
 
   <link rel="icon" href="/img/marca/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/video/fuentes/dm-serif-display.woff2" as="font" type="font/woff2" crossorigin>
@@ -227,10 +283,27 @@
         <footer>Bruno</footer>
       </blockquote>
     </section>
+
+    <!-- Quién es, dónde y para quién, en texto: es lo que leen y citan Google, ChatGPT, Gemini y Claude -->
+    <section class="muro" id="muro" aria-labelledby="titulo-muro">
+      <div class="muro-texto">
+        <h2 id="titulo-muro">Un muro de escalada en <em>Mar del Plata</em></h2>
+        <p>La Roca es un muro de escalada que abre pronto en Mar del Plata. Está pensado para adultos que quieren despejar la cabeza, ponerse fuertes y conocer gente, aunque nunca hayan escalado.</p>
+        <p><a class="boton" href="/preguntas">Preguntas antes de empezar</a></p>
+      </div>
+      <dl>
+        <div><dt>Dónde</dt><dd>Mar del Plata, provincia de Buenos Aires</dd></div>
+        <div><dt>Cuándo</dt><dd>Abre pronto. La fecha todavía no está anunciada</dd></div>
+        <div><dt>Para quién</dt><dd>Adultos, con o sin experiencia</dd></div>
+        <div><dt>Quién te guía</dt><dd>Bruno Castro, guía profesional e instructor de escalada deportiva</dd></div>
+      </dl>
+    </section>
   </main>
 
   <footer class="pie">
     <img src="/video/logo-blanco.svg" width="355" height="104" alt="La Roca" loading="lazy">
+    <p>Muro de escalada en Mar del Plata</p>
+    <a href="/preguntas">Preguntas</a>
     <a href="#contenido">Volver al principio</a>
   </footer>
 

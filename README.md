@@ -21,6 +21,9 @@ Después abrí http://localhost:4321. No hace falta instalar nada.
 
 ```
 index.html          Portada: la película que avanza con el scroll y la sección de Bruno
+preguntas.html      Preguntas antes de empezar a escalar, en /preguntas
+robots.txt          Qué buscadores pueden leer el sitio (todos, también los de IA)
+sitemap.xml         Lista de páginas para los buscadores
 video/              Estilos, código, clips y fuentes de la portada (ver "Portada de video")
 anterior.html       Portada anterior, guardada en /anterior (no la muestran los buscadores)
 css/estilos.css     Estilos de la portada anterior
@@ -28,6 +31,7 @@ js/sitio.js         Videos, manifiesto, escenas, visor y formulario de la portad
 img/marca/          Logos y favicon (copiados de brand/)
 img/presa*.svg      La presa naranja de las viñetas y los pasos
 scripts/servidor.mjs  Servidor local mínimo
+scripts/dominio.mjs   Cambia la dirección del sitio al conectar el dominio propio
 vercel.json         Encabezados de seguridad y caché para Vercel
 
 entrar.html         Entrar con el mail y un código (sin contraseña)
@@ -113,8 +117,30 @@ video/compartir-v1.jpg  Imagen que se ve al compartir el enlace
 - Los clips tienen un cuadro clave cada 5 cuadros. Con un MP4 común el video salta al retroceder.
 - `media-v1` se guarda un año en la caché. Si cambia un clip, hay que crear `media-v2` y actualizar las direcciones.
 - Con movimiento reducido, ahorro de datos o sin JavaScript se ven las 12 fotos con su texto.
-- Al conectar murolaroca.com.ar hay que cambiar las direcciones de `canonical` y `og:` en `index.html`.
+- Al conectar murolaroca.com.ar hay que correr `scripts/dominio.mjs` (ver «Buscadores e inteligencia artificial»).
 - Las personas y el lugar son imágenes generadas con Google Flow. No es el muro real.
+
+## Buscadores e inteligencia artificial
+
+El sitio está armado para que lo lean y lo citen Google, Gemini, ChatGPT y Claude:
+
+- Todo el texto está en el HTML, sin depender de JavaScript. Los buscadores de ChatGPT y Claude no lo ejecutan.
+- La sección «Un muro de escalada en Mar del Plata» de la portada y `/preguntas` responden en texto qué es, dónde, para quién y quién enseña.
+- Los mismos datos están marcados con schema.org: JSON-LD en `index.html` y atributos `itemprop` en `preguntas.html`.
+  Si cambia un dato visible, hay que cambiarlo también en el JSON-LD.
+- El sitio dice Mar del Plata, pero no nombra el complejo. Lo decidió Hernán el 22/12/2026.
+- Al anunciar fecha, dirección, horarios o precios: actualizar la portada, el JSON-LD, `/preguntas` (con la fecha de «Actualizado») y `sitemap.xml`.
+
+**Al conectar el dominio propio**, cuando https://murolaroca.com.ar ya abra el sitio:
+
+```bash
+node scripts/dominio.mjs https://murolaroca.com.ar
+```
+
+Cambia `canonical`, `og:`, JSON-LD, `robots.txt` y `sitemap.xml`, y agrega en `vercel.json` la redirección desde
+murolaroca.vercel.app. Después hay que publicar, cargar el sitemap en Google Search Console y en Bing Webmaster Tools,
+y enviar la portada a https://search.brave.com/submit-url.
+Como la dirección vieja pasa a redirigir, ese mismo día hay que sumar la nueva en Supabase (ver «Supabase») para que se pueda entrar a los perfiles.
 
 ## El formulario todavía no guarda datos
 
