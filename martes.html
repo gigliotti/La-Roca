@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b1c2b">
+  <title>Martes · Un corto de La Roca</title>
+  <meta name="description" content="Suena la alarma, otra vez martes. Un corto de un minuto y medio sobre un día cualquiera que termina distinto.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="La Roca">
+  <meta property="og:title" content="Martes · Un corto de La Roca">
+  <meta property="og:description" content="Un día cualquiera que termina distinto.">
+  <meta property="og:image" content="https://murolaroca.vercel.app/corto/media-v1/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lu sonríe arriba del muro.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/img/marca/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/video/fuentes/dm-serif-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/corto/media-v1/01-v.webp" as="image" type="image/webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
+  <link rel="preload" href="/corto/media-v1/01-h.webp" as="image" type="image/webp" media="not all and (max-aspect-ratio: 4/5)" fetchpriority="high">
+  <link rel="stylesheet" href="/corto/corto.css">
+  <script src="/corto/corto.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera" id="cabecera">
+    <a class="marca" href="/"><img src="/video/logo-blanco.svg" width="355" height="104" alt="La Roca, ir a la página principal"></a>
+    <button class="boton abrir-video" type="button" hidden>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>
+      Con sonido
+    </button>
+  </header>
+
+  <nav class="capitulos" aria-label="Partes del corto" id="capitulos" hidden>
+    <ol>
+      <li><a href="#despierta"><span>La mañana</span></a></li>
+      <li><a href="#colectivo"><span>El colectivo</span></a></li>
+      <li><a href="#trabajo"><span>El trabajo</span></a></li>
+      <li><a href="#muro"><span>El muro</span></a></li>
+      <li><a href="#arriba"><span>Hasta arriba</span></a></li>
+      <li><a href="#manana"><span>Otra vez el colectivo</span></a></li>
+    </ol>
+  </nav>
+
+  <main id="contenido" tabindex="-1">
+    <!-- El corto. Cada .escena es un plano: con JavaScript, el scroll lo hace avanzar y retroceder;
+         sin JavaScript o con movimiento reducido queda como una fotonovela, con el mismo texto. -->
+    <div class="pelicula" id="pelicula">
+      <div class="portada">
+        <h1>Martes</h1>
+        <p class="bajada">Un corto de un minuto y medio. Capaz que ya lo viviste.</p>
+        <p class="acciones">
+          <button class="boton lleno abrir-video" type="button" hidden>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>
+            Verlo con sonido
+          </button>
+          <span class="pista"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>o bajá y llevalo a tu ritmo</span>
+        </p>
+      </div>
+      <section class="capitulo" id="despierta" aria-labelledby="titulo-despierta">
+        <h2 class="oculto" id="titulo-despierta">La mañana</h2>
+        <div class="escena" data-toma="01" data-dura="5">
+          <div class="cuadro">
+            <picture class="foto">
+              <source media="(max-aspect-ratio: 4/5)" srcset="/corto/media-v1/01-v.webp" width="720" height="960">
+              <img src="/corto/media-v1/01-h.webp" width="1440" height="810" alt="Seis y cincuenta, todavía de noche. Lu duerme de costado y el teléfono vibra en la mesa de luz." fetchpriority="high">
+            </picture>
+          </div>
+          <p class="texto">Suena la alarma.</p>
+        </div>
+        <div class="escena" data-toma="02" data-dura="3.75">
+          <div class="cuadro">
+            <picture class="foto">
+              <source media="(max-aspect-ratio: 4/5)" srcset="/corto/media-v1/02-v.webp" width="720" height="960">
+              <img src="/corto/media-v1/02-h.webp" width="1440" height="810" alt="Desde arriba: Lu sigue acostada, abre los ojos y mira el techo." loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <p class="texto">Otra vez martes.</p>
+        </div>
+        <div class="escena" data-toma="03" data-dura="2.5">
+          <div class="cuadro">
+            <picture class="foto">
+              <source media="(max-aspect-ratio: 4/5)" srcset="/corto/media-v1/03-v.webp" width="720" height="960">
+              <img src="/corto/media-v1/03-h.webp" width="1440" height="810" alt="Un chorro de agua caliente cae en el mate y sale vapor." loading="lazy" decoding="async">
+            </picture>
+          </div>
+        </div>
+        <div class="escena der" data-toma="04" data-dura="3.75">
+          <div class="cuadro">
+            <picture class="foto">
+              <source media="(max-aspect-ratio: 4/5)" srcset="/corto/media-v1/04-v.webp" width="720" height="960">
+              <img src="/corto/media-v1/04-h.webp" width="1440" height="810" alt="Lu, en remera gris, toma mate frente a la ventana de la cocina." loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <p class="texto">Unos mates y&nbsp;a&nbsp;correr.</p>
+        </div>
+      </section>
+      <section class="capitulo" id="colectivo" aria-labelledby="titulo-colectivo">
+        <h2 class="oculto" id="titulo-colectivo">El colectivo</h2>
+        <div class="escena" data-toma="05" data-dura="3.75">
+          <div class="cuadro">
+            <picture class="foto">
+              <source media="(max-aspect-ratio: 4/5)" srcset="/corto/media-v1/05-v.webp" width="720" height="960">
+              <img src="/corto/media-v1/05-h.webp" width="1440" height="810" alt="El colectivo lleno. Lu va parada entre la gente, agarrada del caño." loading="lazy" decoding="async">
+            </picture>
+          </div>
+        </div>
+        <div class="escena" data-toma="06" data-dura="2.5">
+          <div class="cuadro">
+            <picture class="foto">
+              <source media="(max-aspect-ratio: 4/5)" srcset="/corto/media-v1/06-v.webp" width="720" height="960">
+              <img src="/corto/media-v1/06-h.webp" width="1440" height="810" alt="Primer plano de la mano de Lu apretando el caño del colectivo." loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <p class="texto">Todo el día <em>agarrándote</em></p>
+        </div>
+        <div class="escena" data-toma="07" data-dura="3.75">
+          <div class="cuadro">
+            <picture class="foto">
+              <source media="(max-aspect-ratio: 4/5)" srcset="/corto/media-v1/07-v.webp" width="720" height="960">
+              <img src="/corto/media-v1/07-h.webp" width="1440" height="810" alt="La cara de Lu contra la ventanilla, con la mirada perdida." loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <p class="texto">para no caerte.</p>
+        </div>
+      </section>
+      <section class="capitulo" id="trabajo" aria-labelledby="titulo-trabajo">
+        <h2 class="oculto" id="titulo-trabajo">El trabajo</h2>
+        <div class="escena" data-toma="08" data-dura="2.5">
+          <div class="cuadro">
+            <picture class="foto">
+              <source media="(max-aspect-ratio: 4/5)" srcset="/corto/media-v1/08-v.webp" width="720" height="960">
+              <img src="/corto/media-v1/08-h.webp" width="1440" height="810" alt="Lu de espaldas en la oficina, frente a dos pantallas llenas de planillas." loading="lazy" decoding="async">
+            </picture>
+          </div>
+        </div>
+        <div class="escena der" data-toma="09" data-dura="3.75">
+          <div class="cuadro">
+            <picture class="foto">
+              <source media="(max-aspect-ratio: 4/5)" srcset="/corto/media-v1/09-v.webp" width="720" height="960">
+              <img src="/corto/media-v1/09-h.webp" width="1440" height="810" alt="Lu, cansada frente a la pantalla, se refriega los ojos." loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <p class="texto">¿Y vos, <em>cuándo</em>?</p>
+        </div>
+        <div class="escena" data-toma="10" data-dura="6.25">
+          <div class="cuadro">
+            <picture class="foto">
+              <source media="(max-aspect-ratio: 4/5)" srcset="/corto/media-v1/10-v.webp" width="720" height="960">
+              <img src="/corto/media-v1/10-h.webp" width="1440" height="810" alt="El teléfono de Lu. Su amiga Sofi la invita a escalar. Lu escribe «Hoy no puedo», lo borra y manda «Voy»." loading="lazy" decoding="async">
+            </picture>
+          </div>
+        </div>
+      </section>
+      <section class="capitulo" id="muro" aria-labelledby="titulo-muro">
+        <h2 class="oculto" id="titulo-muro">El muro</h2>
+        <div class="escena" data-toma="11" data-dura="3.75">
+          <div class="cuadro">
+            <picture class="foto">
+              <source media="(max-aspect-ratio: 4/5)" srcset="/corto/media-v1/11-v.webp" width="720" height="960">
+              <img src="/corto/media-v1/11-h.webp" width="1440" height="810" alt="Lu entra y mira por primera vez un muro lleno de presas de colores. Sofi la recibe." loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <p class="texto">Acá nadie te&nbsp;apura.</p>
+        </div>
+        <div class="escena" data-toma="12" data-dura="2.5">
+          <div class="cuadro">
+            <picture class="foto">
+              <source media="(max-aspect-ratio: 4/5)" srcset="/corto/media-v1/12-v.webp" width="720" height="960">
+              <img src="/corto/media-v1/12-h.webp" width="1440" height="810" alt="Las manos de Lu aplauden y levantan una nube de magnesio." loading="lazy" decoding="async">
+            </picture>
+          </div>
+        </div>
+        <div class="escena" data-toma="13" data-dura="2.5">
+          <div class="cuadro">
+            <picture class="foto">
+              <source media="(max-aspect-ratio: 4/5)" srcset="/corto/media-v1/13-v.webp" width="720" height="960">
+              <img src="/corto/media-v1/13-h.webp" width="1440" height="810" alt="La mano de Lu, blanca de magnesio, se cierra sobre una presa naranja." loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <p class="texto">Agarrate de <em>otra&nbsp;cosa</em>.</p>
+        </div>
+        <div class="escena" data-toma="14" data-dura="3.75">
+          <div class="cuadro">
+            <picture class="foto">
+              <source media="(max-aspect-ratio: 4/5)" srcset="/corto/media-v1/14-v.webp" width="720" height="960">
+              <img src="/corto/media-v1/14-h.webp" width="1440" height="810" alt="Lu trepa de espaldas a cámara, estirándose de una presa a otra." loading="lazy" decoding="async">
+            </picture>
+          </div>
+        </div>
+        <div class="escena" data-toma="15" data-dura="2.5">
+          <div class="cuadro">
+            <picture class="foto">
+              <source media="(max-aspect-ratio: 4/5)" srcset="/corto/media-v1/15-v.webp" width="720" height="960">
+              <img src="/corto/media-v1/15-h.webp" width="1440" height="810" alt="A Lu se le escapa la mano y cae a la colchoneta." loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <p class="texto">Te vas a caer.</p>
+        </div>
+        <div class="escena der" data-toma="16" data-dura="3.75">
+          <div class="cuadro">
+            <picture class="foto">
+              <source media="(max-aspect-ratio: 4/5)" srcset="/corto/media-v1/16-v.webp" width="720" height="960">
+              <img src="/corto/media-v1/16-h.webp" width="1440" height="810" alt="Desde arriba: Lu y Sofi tiradas en la colchoneta, muertas de risa." loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <p class="texto">Y te vas a reír.</p>
+        </div>
+        <div class="escena chico" data-toma="17" data-dura="3.75">
+          <div class="cuadro">
+            <picture class="foto">
+              <source media="(max-aspect-ratio: 4/5)" srcset="/corto/media-v1/17-v.webp" width="720" height="960">
+              <img src="/corto/media-v1/17-h.webp" width="1440" height="810" alt="Primerísimo plano de los ojos de Lu, que respira hondo antes de volver a subir." loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <p class="texto">Un rato sin pensar en nada.</p>
+        </div>
+      </section>
+      <section class="capitulo" id="arriba" aria-labelledby="titulo-arriba">
+        <h2 class="oculto" id="titulo-arriba">Hasta arriba</h2>
+        <div class="escena" data-toma="18" data-dura="3.75">
+          <div class="cuadro">
+            <picture class="foto">
+              <source media="(max-aspect-ratio: 4/5)" srcset="/corto/media-v1/18-v.webp" width="720" height="960">
+              <img src="/corto/media-v1/18-h.webp" width="1440" height="810" alt="Desde lo alto del muro: Lu sube y abajo tres amigos la alientan." loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <p class="texto">Con gente que&nbsp;te&nbsp;banca.</p>
+        </div>
+        <div class="escena" data-toma="19" data-dura="3.75">
+          <div class="cuadro">
+            <picture class="foto">
+              <source media="(max-aspect-ratio: 4/5)" srcset="/corto/media-v1/19-v.webp" width="720" height="960">
+              <img src="/corto/media-v1/19-h.webp" width="1440" height="810" alt="Lu se estira hacia la última presa y la agarra." loading="lazy" decoding="async">
+            </picture>
+          </div>
+        </div>
+        <div class="escena" data-toma="20" data-dura="3.75">
+          <div class="cuadro">
+            <picture class="foto">
+              <source media="(max-aspect-ratio: 4/5)" srcset="/corto/media-v1/20-v.webp" width="720" height="960">
+              <img src="/corto/media-v1/20-h.webp" width="1440" height="810" alt="Arriba de todo, Lu se da vuelta y sonríe." loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <p class="texto">Mirá hasta dónde <em>llegaste</em>.</p>
+        </div>
+        <div class="escena alto" data-toma="21" data-dura="5">
+          <div class="cuadro">
+            <picture class="foto">
+              <source media="(max-aspect-ratio: 4/5)" srcset="/corto/media-v1/21-v.webp" width="720" height="960">
+              <img src="/corto/media-v1/21-h.webp" width="1440" height="810" alt="Los cinco amigos sentados en ronda en la colchoneta, pasándose un mate." loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <p class="texto">Nadie sube sola.</p>
+        </div>
+      </section>
+      <section class="capitulo" id="manana" aria-labelledby="titulo-manana">
+        <h2 class="oculto" id="titulo-manana">Otra vez el colectivo</h2>
+        <div class="escena" data-toma="22" data-dura="3.75">
+          <div class="cuadro">
+            <picture class="foto">
+              <source media="(max-aspect-ratio: 4/5)" srcset="/corto/media-v1/22-v.webp" width="720" height="960">
+              <img src="/corto/media-v1/22-h.webp" width="1440" height="810" alt="Otra vez el caño del colectivo, ahora con sol. La mano de Lu todavía tiene magnesio." loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <p class="texto">Mañana el colectivo va a ser el&nbsp;mismo.</p>
+        </div>
+        <div class="escena" data-toma="23" data-dura="2.5">
+          <div class="cuadro">
+            <picture class="foto">
+              <source media="(max-aspect-ratio: 4/5)" srcset="/corto/media-v1/23-v.webp" width="720" height="960">
+              <img src="/corto/media-v1/23-h.webp" width="1440" height="810" alt="Lu mira por la ventanilla y se le escapa una sonrisa." loading="lazy" decoding="async">
+            </picture>
+          </div>
+        </div>
+        <div class="escena" data-toma="24" data-dura="2.5">
+          <div class="cuadro">
+            <picture class="foto">
+              <source media="(max-aspect-ratio: 4/5)" srcset="/corto/media-v1/24-v.webp" width="720" height="960">
+              <img src="/corto/media-v1/24-h.webp" width="1440" height="810" alt="Nico, uno de los chicos del muro, viaja en el mismo colectivo. La reconoce y la saluda con la mano blanca de magnesio." loading="lazy" decoding="async">
+            </picture>
+          </div>
+        </div>
+        <div class="escena" data-toma="25" data-dura="3.75">
+          <div class="cuadro">
+            <picture class="foto">
+              <source media="(max-aspect-ratio: 4/5)" srcset="/corto/media-v1/25-v.webp" width="720" height="960">
+              <img src="/corto/media-v1/25-h.webp" width="1440" height="810" alt="Lu lo ve y sonríe con toda la cara." loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <p class="texto">Vos <em>no</em>.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="final" id="final" aria-labelledby="titulo-final">
+      <h2 id="titulo-final">¿Y vos, de qué te vas a <em>agarrar</em>?</h2>
+      <p class="acciones">
+        <a class="boton lleno" href="/">Conocé La Roca</a>
+        <button class="boton abrir-video" type="button" hidden>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>
+          Verlo con sonido
+        </button>
+      </p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <img src="/video/logo-blanco.svg" width="355" height="104" alt="La Roca" loading="lazy">
+    <p>Personas, lugares, música y sonidos: todo en este corto está hecho con código.</p>
+    <a href="#contenido">Volver al principio</a>
+  </footer>
+
+  <div class="grano" aria-hidden="true"></div>
+
+  <dialog class="sala" id="sala" aria-label="Martes, el corto completo">
+    <video id="video-completo" controls playsinline preload="none" width="1280" height="720" poster="/corto/media-v1/01-h.webp" src="/corto/media-v1/completo.mp4" aria-describedby="nota-sala"></video>
+    <div class="sala-barra">
+      <p id="nota-sala">Un minuto y medio. No tiene voces: los textos están en la pantalla.</p>
+      <button class="boton" type="button" id="cerrar-video">Cerrar</button>
+    </div>
+  </dialog>
+</body>
+</html>
