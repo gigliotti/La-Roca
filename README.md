@@ -140,6 +140,7 @@ node scripts/dominio.mjs https://murolaroca.com.ar
 Cambia `canonical`, `og:`, JSON-LD, `robots.txt` y `sitemap.xml`, y agrega en `vercel.json` la redirección desde
 murolaroca.vercel.app. Después hay que publicar, cargar el sitemap en Google Search Console y en Bing Webmaster Tools,
 y enviar la portada a https://search.brave.com/submit-url.
+Como la dirección vieja pasa a redirigir, ese mismo día hay que sumar la nueva en Supabase (ver «Supabase») para que se pueda entrar a los perfiles.
 
 ## El formulario todavía no guarda datos
 
