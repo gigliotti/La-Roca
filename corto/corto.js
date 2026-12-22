@@ -130,7 +130,8 @@
   }
 
   function leer() {
-    meta = limitar((scrollY - inicio) / porSegundo, 0, total - 0.001);
+    // El navegador redondea el scroll: un píxel de margen evita quedar en el plano anterior al saltar de parte
+    meta = limitar((scrollY - inicio + 1) / porSegundo, 0, total - 0.001);
     if (!pedido) { antes = performance.now(); pedido = requestAnimationFrame(cuadro); }
   }
 
