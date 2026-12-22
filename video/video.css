@@ -1,0 +1,272 @@
+/* =========================================================
+   La Roca · portada de video
+   El sitio es la película: el scroll la avanza, la pausa y la
+   retrocede (video.js). Sin JavaScript o con movimiento reducido
+   queda una tira de fotos con el mismo texto.
+   ========================================================= */
+
+@font-face {
+  font-family: "DM Serif Display";
+  src: url("/video/fuentes/dm-serif-display.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Serif Display";
+  src: url("/video/fuentes/dm-serif-display-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("/video/fuentes/dm-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --sol: #ff7a2f;
+  --hondo: #102a40;
+  --hondo-rgb: 16 42 64;
+  --arena: #f3e3cf;
+  --titulos: "DM Serif Display", Georgia, "Times New Roman", serif;
+  --texto: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  --margen: clamp(1.25rem, 5.7vw, 7rem);
+  /* Cuánto scroll dura cada escena: más largo = video más lento */
+  --largo: 150svh;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--hondo); -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--hondo);
+  color: var(--arena);
+  font: 500 1.125rem/1.4 var(--texto);
+}
+
+img, video { display: block; max-width: 100%; }
+
+:focus-visible { outline: 3px solid var(--sol); outline-offset: 4px; border-radius: 4px; }
+main:focus { outline: none; }
+
+.saltar {
+  position: fixed; top: .75rem; left: .75rem; z-index: 20;
+  padding: .75rem 1.25rem; border-radius: 999px;
+  background: var(--arena); color: var(--hondo); font-weight: 600;
+  transform: translateY(-200%);
+}
+.saltar:focus { transform: none; }
+
+/* ---------- Cabecera ---------- */
+
+.cabecera {
+  position: fixed; inset: 0 0 auto; z-index: 2; /* debajo de la sección de Bruno, que la tapa al subir */
+  display: flex; align-items: center; gap: clamp(.75rem, 2vw, 1.5rem);
+  padding: max(1rem, env(safe-area-inset-top)) var(--margen) 1rem;
+  pointer-events: none;
+}
+/* Oscurece apenas el borde de arriba para que el logo se lea sobre cualquier toma */
+.cabecera::before {
+  content: ""; position: absolute; inset: 0 0 -2.5rem; z-index: -1;
+  background: linear-gradient(to bottom, rgb(var(--hondo-rgb) / .72), transparent);
+}
+.cabecera > * { pointer-events: auto; }
+.marca { margin-right: auto; }
+.ir-bruno { padding: .75rem .25rem; color: var(--arena); font-weight: 600; text-decoration: none; text-shadow: 0 0 .5em var(--hondo); }
+@media (hover: hover) { .ir-bruno:hover { text-decoration: underline; text-decoration-color: var(--sol); text-decoration-thickness: 2px; text-underline-offset: .35em; } }
+@media (max-width: 22rem) { .ir-bruno { display: none; } }
+.marca img { width: clamp(6.5rem, 9vw, 9.5rem); height: auto; }
+
+.boton-sonido, .sala button {
+  display: inline-flex; align-items: center; gap: .5rem;
+  min-height: 2.75rem; padding: .5rem 1.125rem;
+  border: 1.5px solid var(--arena); border-radius: 999px;
+  background: rgb(var(--hondo-rgb) / .72); color: var(--arena);
+  font: 600 1rem/1 var(--texto); white-space: nowrap; cursor: pointer;
+}
+.boton-sonido[hidden] { display: none; }
+@media (hover: hover) {
+  .boton-sonido:hover, .sala button:hover { background: var(--arena); color: var(--hondo); }
+}
+
+/* ---------- Escenas ---------- */
+
+.escena { position: relative; height: 100svh; min-height: 26rem; }
+.cuadro { position: absolute; inset: 0; overflow: hidden; background: var(--hondo); }
+
+.foto img, .cuadro video {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 30%;
+}
+.cuadro video { visibility: hidden; }
+.cuadro video.lista { visibility: visible; }
+
+/* El texto va del lado vacío de cada toma, nunca sobre una cara */
+.velo { position: absolute; inset: 0; }
+.izq .velo { background: linear-gradient(to right, rgb(var(--hondo-rgb) / .86), rgb(var(--hondo-rgb) / .79) 30%, rgb(var(--hondo-rgb) / .71) 39%, rgb(var(--hondo-rgb) / .34) 49%, transparent 59%); }
+.der .velo { background: linear-gradient(to left, rgb(var(--hondo-rgb) / .88), rgb(var(--hondo-rgb) / .81) 30%, rgb(var(--hondo-rgb) / .77) 40%, rgb(var(--hondo-rgb) / .34) 50%, transparent 60%); }
+.angosto .velo { background: linear-gradient(to left, rgb(var(--hondo-rgb) / .9), rgb(var(--hondo-rgb) / .84) 20%, rgb(var(--hondo-rgb) / .76) 29%, rgb(var(--hondo-rgb) / .32) 37%, transparent 46%); }
+.alto .velo { background: radial-gradient(ellipse 54% 74% at 10% 22%, rgb(var(--hondo-rgb) / .90), rgb(var(--hondo-rgb) / .78) 52%, transparent); }
+.fondo .velo { background: radial-gradient(ellipse 52% 68% at 10% 90%, rgb(var(--hondo-rgb) / .92), rgb(var(--hondo-rgb) / .76) 48%, transparent); }
+.bajo .velo { background: linear-gradient(to top, rgb(var(--hondo-rgb) / .96), rgb(var(--hondo-rgb) / .82) 24%, rgb(var(--hondo-rgb) / .26) 44%, transparent 54%); }
+
+.caja { position: absolute; width: min(33vw, 40rem); text-shadow: 0 0 .3em rgb(var(--hondo-rgb) / .75), 0 0 .9em rgb(var(--hondo-rgb) / .6); }
+.izq .caja { left: var(--margen); top: 50%; translate: 0 -50%; }
+.der .caja { right: calc(var(--margen) + 1vw); top: 50%; translate: 0 -50%; }
+.alto .caja { top: 17%; translate: none; }
+.fondo .caja { top: auto; bottom: 9%; translate: none; width: 26vw; }
+.corrido .caja { width: 29vw; }
+.angosto .caja { right: calc(var(--margen) * .5); width: 25.5vw; }
+.bajo .caja {
+  left: var(--margen); right: calc(var(--margen) + 1rem); bottom: 8%; width: auto;
+  display: grid; grid-template-columns: auto minmax(0, 32rem); column-gap: 3.75vw; align-items: end; justify-content: start;
+}
+
+h1, h2 { margin: 0; font: 400 clamp(2.5rem, min(5.8vw, 11.5svh), 8rem)/1.03 var(--titulos); letter-spacing: -.012em; text-wrap: balance; }
+em { color: var(--sol); font-style: italic; }
+.caja p { margin: 1.25rem 0 0; font-size: clamp(1.125rem, min(1.75vw, 3.4svh), 2.25rem); line-height: 1.36; max-width: 27ch; text-wrap: pretty; }
+.bajo .caja p { margin: 0 0 .35em; max-width: 34ch; }
+
+.pista {
+  position: absolute; left: var(--margen); bottom: max(1.5rem, env(safe-area-inset-bottom)); margin: 0;
+  display: flex; align-items: center; gap: .625rem; font-size: 1rem;
+}
+.pista svg { color: var(--sol); flex: none; }
+
+/* ---------- Modo película (lo activa video.js) ---------- */
+
+.cine .escena { height: var(--largo); }
+/* La última espera quieta mientras el cierre la tapa */
+.cine .escena:last-child { height: calc(var(--largo) + 100svh); }
+/* Los enlaces caen un poco adentro de la escena, con el texto ya puesto */
+.cine .escena:not(:first-child) { scroll-margin-top: -30svh; }
+.cine .cuadro { position: fixed; height: 100vh; height: 100lvh; bottom: auto; opacity: 0; pointer-events: none; }
+.cine .activa .cuadro { opacity: 1; pointer-events: auto; }
+.cine .escena:not(.cerca) .foto { display: none; }
+
+/* --p va de 0 a 1 a lo largo de la escena */
+.cine .escena:not(:first-child) :is(h2, .caja p) {
+  --k: clamp(0, (var(--p, 0) - var(--desde)) / .07, 1);
+  opacity: var(--k);
+  transform: translateY(calc((1 - var(--k)) * 1.75rem));
+}
+.cine .escena h2 { --desde: .01; }
+.cine .escena .caja p { --desde: .07; }
+.cine .pista { opacity: clamp(0, 1 - var(--p, 0) * 5, 1); }
+
+/* Grano de película: le saca lo liso a la imagen generada */
+.grano { display: none; }
+.cine .grano {
+  display: block; position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background: url("/video/media-v1/grano.png") 0 0 / 160px; opacity: .7;
+}
+
+/* ---------- Escenas para saltar ---------- */
+
+.capitulos { display: none; }
+@media (min-width: 60rem) and (min-height: 30rem) {
+  .capitulos:not([hidden]) { display: block; position: fixed; z-index: 2; right: .5rem; top: 50%; translate: 0 -50%; }
+  .capitulos ol { list-style: none; margin: 0; padding: 0; }
+  .capitulos a { position: relative; display: grid; place-items: center; width: 2rem; height: 1.75rem; color: var(--arena); text-decoration: none; }
+  .capitulos a::before {
+    content: ""; width: .5rem; height: .5rem; border-radius: 50%;
+    background: var(--arena); box-shadow: 0 0 0 1.5px var(--hondo);
+  }
+  .capitulos a[aria-current]::before { width: .875rem; height: .875rem; background: var(--sol); }
+  .capitulos span {
+    position: absolute; right: 2.25rem; padding: .375rem .75rem; border-radius: 999px;
+    background: var(--hondo); font-size: .9375rem; line-height: 1.2; white-space: nowrap;
+    opacity: 0; pointer-events: none;
+  }
+  .capitulos a:is(:hover, :focus-visible) span { opacity: 1; }
+}
+
+/* ---------- Bruno: sube y tapa la película ---------- */
+
+.bruno {
+  position: relative; z-index: 3; min-height: 100svh;
+  padding: clamp(4.5rem, 14svh, 9rem) var(--margen) clamp(4rem, 10svh, 7rem);
+  display: grid; align-content: center; gap: clamp(2.5rem, 5vw, 5rem) 6vw;
+  background: var(--arena); color: var(--hondo);
+}
+.bruno em { color: #b03a10; }
+.bruno p { margin: 0; }
+.bruno h2 { font-size: clamp(3.75rem, min(10vw, 19svh), 10rem); line-height: .95; margin-block: .75rem 1.25rem; }
+.bruno-nombre p { font-weight: 600; font-size: clamp(1.125rem, 1.5vw, 1.375rem); }
+.bruno-texto { display: grid; gap: 2rem; align-content: end; font-size: clamp(1.125rem, 1.45vw, 1.375rem); line-height: 1.5; max-width: 38rem; }
+.bruno ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0 2rem; }
+.bruno li { padding-block: .625rem; border-top: 1px solid rgb(var(--hondo-rgb) / .3); font-weight: 600; font-size: 1.0625rem; }
+.bruno-enlaces { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 2rem; }
+.bruno-enlaces a { display: inline-block; padding: .75rem 0; color: inherit; font-weight: 600; text-underline-offset: .3em; text-decoration-color: #b03a10; text-decoration-thickness: 2px; }
+.bruno-enlaces a:first-child { padding: .875rem 1.5rem; border-radius: 999px; background: var(--hondo); color: var(--arena); text-decoration: none; }
+.bruno blockquote { margin: 0; }
+.bruno blockquote p { font: 400 clamp(2rem, 4.4vw, 4.5rem)/1.12 var(--titulos); letter-spacing: -.01em; text-wrap: balance; max-width: 22ch; }
+.bruno blockquote footer { margin-top: 1rem; font-weight: 600; }
+.bruno :focus-visible { outline-color: var(--hondo); }
+@media (hover: hover) {
+  .bruno-enlaces a:hover { color: #b03a10; }
+  .bruno-enlaces a:first-child:hover { background: #b03a10; color: #fff; }
+}
+@media (min-width: 60rem) {
+  .bruno { grid-template-columns: 1fr 1fr; align-items: end; }
+  .bruno blockquote { grid-column: 1 / -1; }
+}
+
+.pie {
+  position: relative; z-index: 3; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem;
+  padding: 2.5rem var(--margen) max(2.5rem, env(safe-area-inset-bottom)); background: var(--hondo);
+}
+.pie img { width: 8.5rem; height: auto; }
+.pie a { padding: .75rem 0; color: var(--arena); text-underline-offset: .3em; text-decoration-color: var(--sol); text-decoration-thickness: 2px; }
+
+/* ---------- Video con sonido ---------- */
+
+.sala {
+  width: min(94vw, 80rem, calc((100svh - 13rem) * 16 / 9)); max-width: none; padding: 1.25rem; border: 0; border-radius: 1rem;
+  background: var(--hondo); color: var(--arena);
+}
+.sala::backdrop { background: rgb(4 13 21 / .88); }
+.sala-barra { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.sala h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+.sala video { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: .5rem; background: #000; }
+.sala p { margin: 1rem 0 0; font-size: 1rem; }
+
+/* ---------- Celular y pantallas verticales: la imagen arriba, el texto abajo ---------- */
+
+@media (max-aspect-ratio: 4/5) {
+  :root { --margen: clamp(1.25rem, 6vw, 4rem); --largo: 130svh; }
+
+  .cuadro { --alto: min(133.4vw, 76svh); --arriba: 0px; }
+  .ancha .cuadro { --alto: min(100vw, 62svh); --arriba: max(0px, (100svh - 15rem - 100vw) * .55); }
+
+  .foto img, .cuadro video, .escena .velo { inset: auto; left: 0; top: var(--arriba); width: 100%; height: var(--alto); object-position: 50% 12%; }
+  .escena .velo { background: linear-gradient(to top, var(--hondo), rgb(var(--hondo-rgb) / .72) 16%, transparent 46%); }
+  .ancha .velo { background: linear-gradient(to top, var(--hondo), transparent 34%, transparent 84%, var(--hondo)); }
+
+  .escena .caja {
+    display: block; inset: auto; width: auto; translate: none;
+    left: var(--margen); right: var(--margen); bottom: auto;
+    top: calc(100svh - 1.5rem - env(safe-area-inset-bottom)); translate: 0 -100%;
+  }
+  #hoy .caja { top: calc(100svh - 4.75rem - env(safe-area-inset-bottom)); }
+  h1, h2 { font-size: clamp(2.5rem, min(12.5vw, 8.5svh), 5.5rem); }
+  .escena .caja p { margin: .75rem 0 0; font-size: clamp(1.125rem, 2.6vw, 1.75rem); max-width: 34ch; }
+  .pista { bottom: auto; top: calc(100svh - 3.25rem - env(safe-area-inset-bottom)); }
+}
+
+/* Celular acostado */
+@media (max-height: 30rem) and (min-aspect-ratio: 4/5) {
+  .caja { width: 38vw; }
+  .caja p { margin-top: .625rem; }
+  .cabecera { padding-block: .625rem; }
+  .pista { bottom: .75rem; }
+}
+
+@media (forced-colors: active) {
+  .capitulos a::before { background: CanvasText; }
+  .marca img, .pie img { forced-color-adjust: none; background: var(--hondo); padding: .5rem; }
+  .capitulos a[aria-current]::before { background: Highlight; }
+}
