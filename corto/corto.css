@@ -257,6 +257,8 @@ h1 { font-size: clamp(5rem, min(17vw, 34svh), 17rem); line-height: .86; }
 }
 
 @media (forced-colors: active) {
+  :root { --sol: CanvasText; --arena: CanvasText; }
+  .boton.lleno { color: LinkText; background: Canvas; }
   .capitulos a::before { background: CanvasText; }
   .capitulos a[aria-current]::before { background: Highlight; }
   .marca img, .pie img { forced-color-adjust: none; background: var(--noche); padding: .5rem; }
