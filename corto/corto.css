@@ -135,6 +135,7 @@ h1 { font-size: clamp(5rem, min(17vw, 34svh), 17rem); line-height: .86; }
   /* El texto va del lado vacío de cada plano */
   .der { --foco: 92% 100%; }
   .der .texto { left: auto; right: calc(var(--margen) + 1rem); max-width: 8em; text-align: right; }
+  .chico .texto { max-width: 5.2em; font-size: clamp(2.25rem, min(5vw, 10svh), 7rem); }
   .alto { --foco: 8% 5%; }
   .alto .texto { bottom: auto; top: 17%; }
 }
