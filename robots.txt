@@ -1,0 +1,21 @@
+# La Roca quiere que la encuentren. Todos los buscadores pueden leer el sitio, incluidos los de inteligencia artificial.
+# Las páginas privadas (entrar, perfil, entrenador) y la portada anterior llevan noindex en el HTML.
+# No bloquearlas acá: si un buscador no puede leerlas, tampoco ve el noindex.
+
+# ChatGPT
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+# Google y Gemini
+User-agent: Googlebot
+User-agent: Google-Extended
+# Claude
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+# Bing y todos los demás
+User-agent: Bingbot
+User-agent: *
+Allow: /
+
+Sitemap: https://murolaroca.vercel.app/sitemap.xml
